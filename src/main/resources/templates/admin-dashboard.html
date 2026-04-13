@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            font-family:Arial, sans-serif;
+            background:#f2f2f2;
+        }
+        .container{
+            width:700px;
+            margin:70px auto;
+            background:white;
+            padding:30px;
+            border:1px solid #ddd;
+            border-radius:8px;
+        }
+        h1{
+            text-align:center;
+            margin-bottom:25px;
+        }
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+
+        th, td{
+            border:1px solid #ccc;
+            padding:10px;
+            text-align:left;
+        }
+
+        th{
+            background:#eee;
+        }
+
+        .actions a{
+            padding:5px 10px;
+            margin-right:5px;
+            background:#ddd;
+            border:1px solid #aaa;
+            border-radius:4px;
+            text-decoration:none;
+            color:black;
+            font-size:14px;
+        }
+        .logout{
+            display:block;
+            text-align:center;
+            margin-top:18px;
+            color:blue;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Admin Feedback Dashboard</h1>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Feedback</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+
+        <tr th:each="f : ${feedbacks}">
+            <td th:text="${f.id}"></td>
+            <td th:text="${f.message}"></td>
+            <td th:text="${f.date}"></td>
+
+            <td class="actions">
+
+                <a th:href="@{/admin/view/{id}(id=${f.id})}">
+                    View
+                </a>
+
+                <a th:href="@{/admin/edit/{id}(id=${f.id})}">
+                    Edit
+                </a>
+
+                <a th:href="@{/admin/delete/{id}(id=${f.id})}"
+                   onclick="return confirm('Delete this feedback?')">
+                    Delete
+                </a>
+
+            </td>
+        </tr>
+    </table>
+
+    <a class="logout" th:href="@{/logout}">Log Out</a>
+
+</div>
+
+</body>
+</html>
